@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 130" role="img" aria-label="だ腺染色体とパフの図">
+        <rect x="20" y="50" width="480" height="30" rx="15" fill="#ede9fe" stroke="#7c3aed"/>
+        <g stroke="#5b21b6" stroke-width="3">
+          <line x1="60" y1="52" x2="60" y2="78"/><line x1="90" y1="52" x2="90" y2="78"/><line x1="120" y1="52" x2="120" y2="78"/>
+          <line x1="200" y1="52" x2="200" y2="78"/><line x1="230" y1="52" x2="230" y2="78"/>
+          <line x1="370" y1="52" x2="370" y2="78"/><line x1="400" y1="52" x2="400" y2="78"/><line x1="430" y1="52" x2="430" y2="78"/>
+        </g>
+        <ellipse cx="300" cy="65" rx="42" ry="26" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+        <text x="300" y="30" font-size="13" fill="#b45309" font-weight="800" text-anchor="middle">パフ</text>
+        <line x1="300" y1="38" x2="300" y2="40" stroke="#d97706"/>
+        <path d="M300 38 L300 42" stroke="#d97706" stroke-width="2"/>
+        <text x="300" y="115" font-size="12" fill="#64748b" text-anchor="middle">DNAがほどけて広がり、転写がさかんな部分</text>
+      </svg>

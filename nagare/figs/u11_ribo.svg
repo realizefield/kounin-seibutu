@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 210" role="img" aria-label="翻訳の図">
+        <ellipse cx="280" cy="150" rx="220" ry="46" fill="#eef6ff" stroke="#94a3b8"/>
+        <text x="280" y="195" font-size="12" fill="#64748b" text-anchor="middle">リボソーム（タンパク質を組み立てる工場）</text>
+        <g font-size="12" font-weight="700" text-anchor="middle">
+          <rect x="90" y="120" width="26" height="20" rx="3" fill="#f0fdfa" stroke="#0d9488"/><text x="103" y="135">U</text>
+          <rect x="116" y="120" width="26" height="20" rx="3" fill="#f0fdfa" stroke="#0d9488"/><text x="129" y="135">C</text>
+          <rect x="142" y="120" width="26" height="20" rx="3" fill="#f0fdfa" stroke="#0d9488"/><text x="155" y="135">G</text>
+          <rect x="200" y="120" width="26" height="20" rx="3" fill="#f0fdfa" stroke="#0d9488"/><text x="213" y="135">A</text>
+          <rect x="226" y="120" width="26" height="20" rx="3" fill="#f0fdfa" stroke="#0d9488"/><text x="239" y="135">U</text>
+          <rect x="252" y="120" width="26" height="20" rx="3" fill="#f0fdfa" stroke="#0d9488"/><text x="265" y="135">G</text>
+          <rect x="310" y="120" width="26" height="20" rx="3" fill="#f0fdfa" stroke="#0d9488"/><text x="323" y="135">C</text>
+          <rect x="336" y="120" width="26" height="20" rx="3" fill="#f0fdfa" stroke="#0d9488"/><text x="349" y="135">C</text>
+          <rect x="362" y="120" width="26" height="20" rx="3" fill="#f0fdfa" stroke="#0d9488"/><text x="375" y="135">A</text>
+        </g>
+        <text x="450" y="135" font-size="12" fill="#0d9488" font-weight="700">mRNA</text>
+        <!-- tRNA + amino acid -->
+        <g>
+          <circle cx="135" cy="60" r="26" fill="#fff7ed" stroke="#d97706"/><text x="135" y="64" font-size="11" text-anchor="middle" fill="#b45309" font-weight="700">アミノ酸</text>
+          <path d="M129 86 L129 116 M141 86 L141 116" stroke="#d97706"/>
+          <text x="135" y="103" font-size="9" text-anchor="middle" fill="#b45309">tRNA</text>
+        </g>
+        <g>
+          <circle cx="239" cy="60" r="26" fill="#fff7ed" stroke="#d97706"/><text x="239" y="64" font-size="11" text-anchor="middle" fill="#b45309" font-weight="700">アミノ酸</text>
+          <path d="M233 86 L233 116 M245 86 L245 116" stroke="#d97706"/>
+        </g>
+        <g>
+          <circle cx="349" cy="60" r="26" fill="#fff7ed" stroke="#d97706"/><text x="349" y="64" font-size="11" text-anchor="middle" fill="#b45309" font-weight="700">アミノ酸</text>
+          <path d="M343 86 L343 116 M355 86 L355 116" stroke="#d97706"/>
+        </g>
+        <path d="M161 60 H213 M265 60 H323" stroke="#16a34a" stroke-width="3"/>
+        <text x="240" y="26" font-size="12" fill="#16a34a" text-anchor="middle" font-weight="700">ペプチド結合でつながる → タンパク質</text>
+      </svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150" role="img" aria-label="ヌクレオチドの構造">
+        <circle cx="58" cy="68" r="26" fill="#eef6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="58" y="74" font-size="18" font-weight="800" fill="#2563eb" text-anchor="middle">P</text>
+        <line x1="84" y1="68" x2="118" y2="68" stroke="#475569" stroke-width="2"/>
+        <polygon points="165,40 200,60 187,98 143,98 130,60" fill="#fff7ed" stroke="#d97706" stroke-width="2"/>
+        <text x="165" y="76" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">糖</text>
+        <line x1="200" y1="68" x2="242" y2="68" stroke="#475569" stroke-width="2"/>
+        <polygon points="248,50 300,50 320,68 300,86 248,86" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+        <text x="278" y="73" font-size="16" font-weight="800" fill="#0d9488" text-anchor="middle">A</text>
+        <text x="58" y="128" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">リン酸</text>
+        <text x="165" y="128" font-size="12" fill="#b45309" text-anchor="middle" font-weight="700">糖（リボース）</text>
+        <text x="284" y="128" font-size="12" fill="#0d9488" text-anchor="middle" font-weight="700">塩基</text>
+      </svg>

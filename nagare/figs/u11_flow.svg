@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 315" role="img" aria-label="DNAからタンパク質ができるまでの具体例">
+        <text x="6" y="39" font-size="12" font-weight="800" fill="#1d4ed8">DNA</text>
+        <g font-size="14" font-weight="700" text-anchor="middle">
+          <rect x="49" y="20" width="42" height="26" rx="5" fill="#eff6ff" stroke="#2563eb"/><text x="70" y="38">A</text>
+          <rect x="95" y="20" width="42" height="26" rx="5" fill="#eff6ff" stroke="#2563eb"/><text x="116" y="38">G</text>
+          <rect x="141" y="20" width="42" height="26" rx="5" fill="#eff6ff" stroke="#2563eb"/><text x="162" y="38">T</text>
+          <rect x="209" y="20" width="42" height="26" rx="5" fill="#eff6ff" stroke="#2563eb"/><text x="230" y="38">C</text>
+          <rect x="255" y="20" width="42" height="26" rx="5" fill="#eff6ff" stroke="#2563eb"/><text x="276" y="38">T</text>
+          <rect x="301" y="20" width="42" height="26" rx="5" fill="#eff6ff" stroke="#2563eb"/><text x="322" y="38">C</text>
+          <rect x="371" y="20" width="42" height="26" rx="5" fill="#eff6ff" stroke="#2563eb"/><text x="392" y="38">G</text>
+          <rect x="417" y="20" width="42" height="26" rx="5" fill="#eff6ff" stroke="#2563eb"/><text x="438" y="38">A</text>
+          <rect x="463" y="20" width="42" height="26" rx="5" fill="#eff6ff" stroke="#2563eb"/><text x="484" y="38">T</text>
+        </g>
+        <text x="270" y="66" font-size="12" font-weight="800" fill="#0d9488" text-anchor="middle">↓ 転写（A→U, T→A, G→C, C→G）</text>
+        <text x="6" y="103" font-size="12" font-weight="800" fill="#0d9488">mRNA</text>
+        <g font-size="14" font-weight="700" text-anchor="middle">
+          <rect x="49" y="84" width="42" height="26" rx="5" fill="#f0fdfa" stroke="#0d9488"/><text x="70" y="102">U</text>
+          <rect x="95" y="84" width="42" height="26" rx="5" fill="#f0fdfa" stroke="#0d9488"/><text x="116" y="102">C</text>
+          <rect x="141" y="84" width="42" height="26" rx="5" fill="#f0fdfa" stroke="#0d9488"/><text x="162" y="102">A</text>
+          <rect x="209" y="84" width="42" height="26" rx="5" fill="#f0fdfa" stroke="#0d9488"/><text x="230" y="102">G</text>
+          <rect x="255" y="84" width="42" height="26" rx="5" fill="#f0fdfa" stroke="#0d9488"/><text x="276" y="102">A</text>
+          <rect x="301" y="84" width="42" height="26" rx="5" fill="#f0fdfa" stroke="#0d9488"/><text x="322" y="102">G</text>
+          <rect x="371" y="84" width="42" height="26" rx="5" fill="#f0fdfa" stroke="#0d9488"/><text x="392" y="102">C</text>
+          <rect x="417" y="84" width="42" height="26" rx="5" fill="#f0fdfa" stroke="#0d9488"/><text x="438" y="102">U</text>
+          <rect x="463" y="84" width="42" height="26" rx="5" fill="#f0fdfa" stroke="#0d9488"/><text x="484" y="102">A</text>
+        </g>
+        <g stroke="#94a3b8" fill="none" stroke-width="1.5"><path d="M48 117 H184"/><path d="M208 117 H344"/><path d="M370 117 H506"/></g>
+        <text x="270" y="133" font-size="12" font-weight="800" fill="#d97706" text-anchor="middle">↓ 翻訳（3つ1組＝コドンにtRNAが対応）</text>
+        <text x="6" y="167" font-size="12" font-weight="800" fill="#b45309">tRNA</text>
+        <g font-size="14" font-weight="700" text-anchor="middle">
+          <rect x="49" y="148" width="42" height="26" rx="5" fill="#fff7ed" stroke="#d97706"/><text x="70" y="166">A</text>
+          <rect x="95" y="148" width="42" height="26" rx="5" fill="#fff7ed" stroke="#d97706"/><text x="116" y="166">G</text>
+          <rect x="141" y="148" width="42" height="26" rx="5" fill="#fff7ed" stroke="#d97706"/><text x="162" y="166">U</text>
+          <rect x="209" y="148" width="42" height="26" rx="5" fill="#fff7ed" stroke="#d97706"/><text x="230" y="166">C</text>
+          <rect x="255" y="148" width="42" height="26" rx="5" fill="#fff7ed" stroke="#d97706"/><text x="276" y="166">U</text>
+          <rect x="301" y="148" width="42" height="26" rx="5" fill="#fff7ed" stroke="#d97706"/><text x="322" y="166">C</text>
+          <rect x="371" y="148" width="42" height="26" rx="5" fill="#fff7ed" stroke="#d97706"/><text x="392" y="166">G</text>
+          <rect x="417" y="148" width="42" height="26" rx="5" fill="#fff7ed" stroke="#d97706"/><text x="438" y="166">A</text>
+          <rect x="463" y="148" width="42" height="26" rx="5" fill="#fff7ed" stroke="#d97706"/><text x="484" y="166">U</text>
+        </g>
+        <g stroke="#16a34a" stroke-width="2"><line x1="116" y1="174" x2="116" y2="190"/><line x1="276" y1="174" x2="276" y2="190"/><line x1="438" y1="174" x2="438" y2="190"/></g>
+        <ellipse cx="116" cy="210" rx="52" ry="20" fill="#dcfce7" stroke="#16a34a"/><text x="116" y="215" font-size="12" font-weight="800" fill="#15803d" text-anchor="middle">セリン</text>
+        <ellipse cx="276" cy="210" rx="56" ry="20" fill="#dcfce7" stroke="#16a34a"/><text x="276" y="215" font-size="11" font-weight="800" fill="#15803d" text-anchor="middle">グルタミン酸</text>
+        <ellipse cx="438" cy="210" rx="52" ry="20" fill="#dcfce7" stroke="#16a34a"/><text x="438" y="215" font-size="12" font-weight="800" fill="#15803d" text-anchor="middle">ロイシン</text>
+        <path d="M168 210 H220 M332 210 H386" stroke="#15803d" stroke-width="3"/>
+        <text x="270" y="256" font-size="12" font-weight="800" fill="#15803d" text-anchor="middle">↓ アミノ酸どうしがペプチド結合</text>
+        <rect x="150" y="270" width="240" height="30" rx="15" fill="#bbf7d0" stroke="#16a34a"/>
+        <text x="270" y="290" font-size="13" font-weight="800" fill="#15803d" text-anchor="middle">タンパク質</text>
+      </svg>

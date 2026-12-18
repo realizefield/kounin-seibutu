@@ -1,0 +1,40 @@
+<svg viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:420px;display:block;margin:0 auto;">
+          <!-- 軸 -->
+          <line x1="45" y1="20" x2="45" y2="240" stroke="#333" stroke-width="1.5"/>
+          <line x1="45" y1="240" x2="400" y2="240" stroke="#333" stroke-width="1.5"/>
+          <!-- Y軸ラベル -->
+          <text x="40" y="235" font-size="10" text-anchor="end" fill="#555">0</text>
+          <text x="40" y="190" font-size="10" text-anchor="end" fill="#555">20</text>
+          <text x="40" y="146" font-size="10" text-anchor="end" fill="#555">50</text>
+          <text x="40" y="100" font-size="10" text-anchor="end" fill="#555">80</text>
+          <text x="40" y="57" font-size="10" text-anchor="end" fill="#555">95</text>
+          <text x="40" y="44" font-size="10" text-anchor="end" fill="#555">100</text>
+          <!-- X軸ラベル -->
+          <text x="45" y="258" font-size="10" text-anchor="middle" fill="#555">0</text>
+          <text x="155" y="258" font-size="10" text-anchor="middle" fill="#555">30</text>
+          <text x="265" y="258" font-size="10" text-anchor="middle" fill="#555">60</text>
+          <text x="375" y="258" font-size="10" text-anchor="middle" fill="#555">100</text>
+          <!-- 軸タイトル -->
+          <text x="220" y="272" font-size="11" text-anchor="middle" fill="#444">酸素濃度（相対値）</text>
+          <text x="14" y="140" font-size="10" fill="#444" transform="rotate(-90 14 140)">酸素ヘモグロビンの割合（%）</text>
+          <!-- グラフA（肺：低CO₂分圧） -->
+          <path d="M45,235 C80,220 110,180 155,120 C200,65 260,42 375,38" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+          <text x="260" y="38" font-size="11" fill="#1d4ed8" font-weight="700">A（肺：低CO₂分圧）</text>
+          <!-- グラフB（組織：高CO₂分圧） -->
+          <path d="M45,238 C80,230 110,205 155,165 C200,115 260,80 375,58" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="260" y="90" font-size="11" fill="#dc2626" font-weight="700">B（組織：高CO₂分圧）</text>
+          <!-- 補助線（肺：x=100, y=95%） -->
+          <line x1="375" y1="38" x2="375" y2="240" stroke="#1d4ed8" stroke-width="1" stroke-dasharray="4,3"/>
+          <line x1="45" y1="57" x2="375" y2="57" stroke="#1d4ed8" stroke-width="1" stroke-dasharray="4,3"/>
+          <circle cx="375" cy="57" r="5" fill="#1d4ed8"/>
+          <text x="382" y="55" font-size="11" fill="#1d4ed8" font-weight="700">P(肺)95%</text>
+          <!-- 補助線（組織：x=30, B曲線y≈35%） -->
+          <line x1="155" y1="165" x2="155" y2="240" stroke="#dc2626" stroke-width="1" stroke-dasharray="4,3"/>
+          <line x1="45" y1="165" x2="155" y2="165" stroke="#dc2626" stroke-width="1" stroke-dasharray="4,3"/>
+          <circle cx="155" cy="165" r="5" fill="#dc2626"/>
+          <text x="158" y="155" font-size="11" fill="#dc2626" font-weight="700">Q(組織)35%</text>
+          <!-- ②（組織x値ラベル） -->
+          <text x="151" y="255" font-size="11" fill="#dc2626" font-weight="700">②</text>
+          <!-- ①（肺x値ラベル） -->
+          <text x="371" y="255" font-size="11" fill="#1d4ed8" font-weight="700">①</text>
+        </svg>

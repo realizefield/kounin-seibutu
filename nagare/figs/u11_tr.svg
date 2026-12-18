@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" role="img" aria-label="転写の図">
+        <text x="10" y="30" font-size="13" font-weight="700" fill="#1d4ed8">DNA（鋳型鎖）</text>
+        <g font-size="13" font-weight="700" text-anchor="middle">
+          <rect x="120" y="16" width="30" height="22" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="135" y="32">A</text>
+          <rect x="160" y="16" width="30" height="22" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="175" y="32">G</text>
+          <rect x="200" y="16" width="30" height="22" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="215" y="32">T</text>
+          <rect x="240" y="16" width="30" height="22" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="255" y="32">C</text>
+          <rect x="280" y="16" width="30" height="22" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="295" y="32">T</text>
+          <rect x="320" y="16" width="30" height="22" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="335" y="32">C</text>
+        </g>
+        <g stroke="#94a3b8" stroke-dasharray="3 3"><line x1="135" y1="40" x2="135" y2="78"/><line x1="175" y1="40" x2="175" y2="78"/><line x1="215" y1="40" x2="215" y2="78"/><line x1="255" y1="40" x2="255" y2="78"/><line x1="295" y1="40" x2="295" y2="78"/><line x1="335" y1="40" x2="335" y2="78"/></g>
+        <text x="10" y="98" font-size="13" font-weight="700" fill="#0d9488">mRNA</text>
+        <g font-size="13" font-weight="700" text-anchor="middle">
+          <rect x="120" y="80" width="30" height="22" rx="4" fill="#f0fdfa" stroke="#0d9488"/><text x="135" y="96">U</text>
+          <rect x="160" y="80" width="30" height="22" rx="4" fill="#f0fdfa" stroke="#0d9488"/><text x="175" y="96">C</text>
+          <rect x="200" y="80" width="30" height="22" rx="4" fill="#f0fdfa" stroke="#0d9488"/><text x="215" y="96">A</text>
+          <rect x="240" y="80" width="30" height="22" rx="4" fill="#f0fdfa" stroke="#0d9488"/><text x="255" y="96">G</text>
+          <rect x="280" y="80" width="30" height="22" rx="4" fill="#f0fdfa" stroke="#0d9488"/><text x="295" y="96">A</text>
+          <rect x="320" y="80" width="30" height="22" rx="4" fill="#f0fdfa" stroke="#0d9488"/><text x="335" y="96">G</text>
+        </g>
+        <text x="135" y="150" font-size="12" fill="#64748b" text-anchor="middle">A↔U</text>
+        <text x="175" y="150" font-size="12" fill="#64748b" text-anchor="middle">G↔C</text>
+        <text x="215" y="150" font-size="12" fill="#64748b" text-anchor="middle">T↔A</text>
+        <text x="255" y="150" font-size="12" fill="#64748b" text-anchor="middle">C↔G</text>
+        <text x="295" y="150" font-size="12" fill="#64748b" text-anchor="middle">T↔A</text>
+        <text x="335" y="150" font-size="12" fill="#64748b" text-anchor="middle">C↔G</text>
+        <text x="280" y="185" font-size="12" fill="#0d9488" text-anchor="middle" font-weight="700">相補的にRNAが合成される＝転写</text>
+      </svg>
