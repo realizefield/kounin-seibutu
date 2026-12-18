@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BL15 植生の遷移とバイオーム</title>
+<style>
+
+:root{
+  --pri:#16a34a;--pri-dark:#15803d;--pri-light:#dcfce7;--pri-mid:#bbf7d0;
+  --acc:#f59e0b;--acc-light:#fef3c7;
+  --text:#1e293b;--sub:#475569;--border:#e2e8f0;
+  --bg:#f8fafc;--white:#ffffff;
+  --red:#dc2626;--red-bg:#fee2e2;
+  --blue:#2563eb;--blue-bg:#dbeafe;
+  --purple:#7c3aed;--purple-bg:#ede9fe;
+  --orange:#ea580c;--orange-bg:#ffedd5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hiragino Kaku Gothic ProN','Meiryo',sans-serif;background:var(--bg);color:var(--text);line-height:1.9;font-size:16px}
+
+.page-header{background:linear-gradient(135deg,var(--pri) 0%,var(--pri-dark) 100%);color:#fff;padding:2.2rem 1.5rem 1.8rem;text-align:center}
+.page-header .unit-label{font-size:.85rem;opacity:.8;margin-bottom:.4rem;letter-spacing:.1em}
+.page-header h1{font-size:1.9rem;font-weight:800;margin-bottom:.5rem}
+.page-header p{font-size:.95rem;opacity:.85}
+
+.container{max-width:880px;margin:0 auto;padding:2rem 1rem 3rem}
+
+.section{background:var(--white);border-radius:14px;border:1px solid var(--border);margin-bottom:2rem;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.section-header{background:linear-gradient(90deg,var(--pri),var(--pri-dark));color:#fff;padding:1.1rem 1.5rem;display:flex;align-items:center;gap:.8rem}
+.section-header .badge{background:rgba(255,255,255,.25);border-radius:8px;padding:.2rem .65rem;font-weight:800;font-size:.9rem;flex-shrink:0;letter-spacing:.05em}
+.section-header h2{font-size:1.15rem;font-weight:800}
+.section-body{padding:1.8rem 1.5rem}
+
+p{margin-bottom:.9rem;line-height:1.9}
+.lead{font-size:1.05rem;color:var(--text);background:var(--pri-light);border-radius:8px;padding:.8rem 1rem;margin-bottom:1.2rem;border-left:4px solid var(--pri)}
+
+.kw{background:var(--pri-light);border:1.5px solid var(--pri);border-radius:4px;padding:.05rem .45rem;font-weight:800;color:var(--pri-dark);white-space:nowrap}
+
+/* 学習ルート */
+.route-box{background:var(--white);border-radius:14px;border:1px solid var(--border);overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.05);margin-bottom:2rem}
+.route-header{background:linear-gradient(90deg,var(--pri),var(--pri-dark));color:#fff;padding:1.1rem 1.5rem;display:flex;align-items:center;gap:.8rem}
+.route-header .badge{background:rgba(255,255,255,.25);border-radius:8px;padding:.2rem .65rem;font-weight:800;font-size:.9rem;flex-shrink:0}
+.route-header h2{font-size:1.15rem;font-weight:800}
+.route-body{padding:1.8rem 1.5rem}
+.route-row{display:flex;align-items:flex-start;flex-wrap:wrap;gap:.4rem;margin-bottom:1.5rem}
+.route-item{display:flex;flex-direction:column;align-items:center;gap:.5rem;min-width:100px}
+.route-node{display:flex;align-items:center;justify-content:center;gap:.3rem;border-radius:10px;padding:.7rem 1rem;font-weight:800;font-size:.95rem;text-decoration:none;white-space:nowrap;border:2px solid var(--pri);width:100%;text-align:center}
+.route-node.current{background:var(--pri);color:#fff;border-color:var(--pri-dark)}
+.route-node.step{background:var(--pri-light);color:var(--pri-dark)}
+.route-cap{font-size:.78rem;color:var(--sub);text-align:center}
+.route-arrow{color:var(--pri);font-size:1.4rem;font-weight:800;align-self:center;margin-top:.6rem}
+.route-node.drill{background:var(--orange-bg);color:#9a3412;border-color:var(--orange)}
+.route-node.check{background:var(--blue-bg);color:#1e40af;border-color:var(--blue)}
+.route-node.exam{background:var(--purple-bg);color:#5b21b6;border-color:var(--purple)}
+.route-cta{display:block;background:linear-gradient(135deg,var(--pri),var(--pri-dark));color:#fff;text-align:center;padding:1rem;border-radius:10px;font-weight:800;font-size:1.05rem;text-decoration:none;box-shadow:0 3px 10px rgba(22,163,74,.3)}
+.route-cta:hover{filter:brightness(1.05)}
+
+.page-nav{display:flex;justify-content:flex-end;margin-bottom:1.5rem}
+.pnav-btn{display:inline-flex;align-items:center;padding:.6rem 1.2rem;border-radius:8px;font-weight:700;text-decoration:none;font-size:.9rem;transition:all .2s;border:2px solid var(--pri);color:#fff;background:var(--pri)}
+.pnav-btn:hover{background:var(--pri-dark)}
+
+@media(max-width:640px){
+  .route-row{justify-content:center}
+  .route-arrow{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="unit-label">高認GAMBA 生物基礎 ｜ BL15　単元概要</div>
+  <h1>🌿 植生の遷移とバイオーム</h1>
+  <p>第4章　生物の多様性と生態系</p>
+</header>
+
+<div class="container">
+
+<div class="section">
+  <div class="section-header">
+    <div class="badge">はじめに</div>
+    <h2>この単元で学ぶこと</h2>
+  </div>
+  <div class="section-body">
+    <p class="lead">この単元では、植生のなりたちから、光合成速度と植生の遷移、そして世界・日本のバイオームまでを4つのページに分けて学習します。</p>
+    <p>まず<span class="kw">BL15a</span>で植生・相観・優占種・森林の階層構造といった基本用語を確認し、<span class="kw">BL15b</span>で光の強さと光合成速度（見かけの光合成速度・真の光合成速度・光補償点・光飽和点）の関係を学びます。続く<span class="kw">BL15c</span>では裸地から始まる一次遷移・二次遷移・湿性遷移の流れと極相の考え方を、<span class="kw">BL15d</span>では気候によって決まる世界のバイオームと日本の水平分布・垂直分布を学習します。</p>
+    <p>4ページの解説を読み終えたら、穴埋めドリル・確認テスト・過去問演習の順に進んで理解を定着させましょう。</p>
+  </div>
+</div>
+
+<div class="route-box">
+  <div class="route-header">
+    <div class="badge">ルート</div>
+    <h2>学習の進め方</h2>
+  </div>
+  <div class="route-body">
+    <div class="route-row">
+      <div class="route-item">
+        <div class="route-node current">📄 BL15（今ここ）</div>
+        <div class="route-cap">単元概要</div>
+      </div>
+      <div class="route-arrow">▶</div>
+      <div class="route-item">
+        <a href="BL15a.html" class="route-node step">BL15a</a>
+        <div class="route-cap">植生・階層構造</div>
+      </div>
+      <div class="route-arrow">▶</div>
+      <div class="route-item">
+        <a href="BL15b.html" class="route-node step">BL15b</a>
+        <div class="route-cap">光合成速度</div>
+      </div>
+      <div class="route-arrow">▶</div>
+      <div class="route-item">
+        <a href="BL15c.html" class="route-node step">BL15c</a>
+        <div class="route-cap">植生の遷移</div>
+      </div>
+      <div class="route-arrow">▶</div>
+      <div class="route-item">
+        <a href="BL15d.html" class="route-node step">BL15d</a>
+        <div class="route-cap">バイオーム</div>
+      </div>
+    </div>
+    <div class="route-row">
+      <div class="route-item">
+        <a href="BL15_drill.html" class="route-node drill">📝 ドリル</a>
+        <div class="route-cap">穴埋め練習</div>
+      </div>
+      <div class="route-arrow">▶</div>
+      <div class="route-item">
+        <a href="BL15_check.html" class="route-node check">✅ 確認テスト</a>
+        <div class="route-cap">理解チェック</div>
+      </div>
+      <div class="route-arrow">▶</div>
+      <div class="route-item">
+        <a href="BL15_exam.html" class="route-node exam">📋 過去問</a>
+        <div class="route-cap">本番演習</div>
+      </div>
+    </div>
+    <a href="BL15a.html" class="route-cta">🚀 解説を読み始める（BL15aへ）</a>
+  </div>
+</div>
+
+<div class="page-nav">
+  <a href="BL14.html" class="pnav-btn">◀ 前の単元（BL14）</a>
+</div>
+
+</div>
+
+</body>
+</html>
