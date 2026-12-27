@@ -1,0 +1,11 @@
+{
+ "title": "生物基礎 GAMBA",
+ "subject": "生物基礎",
+ "green": "light-dark(#0f766e,#5eead4)",
+ "greenbg": "light-dark(#e0f5f1,#16302c)",
+ "hd": "light-dark(#0f766e,#134e48)",
+ "pdfKakunin": "../pdf/seibutu-kakunin-text.pdf",
+ "pdfEnsyu": "../pdf/seibutu-ensyu-text.pdf",
+ "store": "seibutu",
+ "abcKey": "gamba_bl_status_v2"
+}
