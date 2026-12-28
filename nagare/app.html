@@ -213,11 +213,14 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 .vosum h5{font-size:17px;margin:12px 0 6px}
 @media(prefers-reduced-motion:reduce){.vopop,.votbl tr{animation:none}}
 /* 動く解説 */
-body:has(.vo.mov.on) #gamba-ai-host{display:none!important} /* 小さい画面で、ボタンに重なるため */
+body:has(.vo.mov.on,.kov) #gamba-ai-host{display:none!important} /* 小さい画面で、ボタンに重なるため */
 .vofig{max-width:600px;margin:0 auto 10px;border-radius:16px;overflow:hidden;border:2px solid var(--line);line-height:0}.vofig svg{display:block;width:100%;height:auto}
 .vo.mov .vosub{max-width:600px;margin:0 auto;min-height:5.4em;font-size:18px;line-height:1.75;padding:10px 14px}
 .movbtn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--paper);border:3px solid var(--red);border-radius:16px;padding:12px 16px;margin:0 0 16px;line-height:1.5}
 .movbtn>i{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:light-dark(#fff,#24232b);font-style:normal;font-size:22px;padding-left:4px}
+/* 動く図の黒板の行（.kln.pop）が、このページの .pop で消えないようにする */
+.kov .kln.pop{position:static;display:block;z-index:auto;background:none}
+.krmore{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.krmore .btn{font-size:15px;min-height:44px;padding:4px 14px;line-height:1.4}
 .movbtn b{display:block;font-size:19px;color:var(--red)}.movbtn small{display:block;font-size:14px;color:var(--sub)}
 .secbtns{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:12px}
 .secbtns .btn{min-height:48px;font-size:16px;padding:4px 8px}
@@ -362,11 +365,18 @@ function simBox(s,u,si){const S=s.sim&&typeof SIMS!=="undefined"&&SIMS[s.sim];re
 /* 動く解説（anime/uNN.js）：1回押すと、声と絵が最後まで自動で進む */
 const mov=u=>typeof ANIME!=="undefined"&&ANIME[u.no]||null;
 function movBtn(u){const m=mov(u);return m?`<button class="movbtn" data-act="movie"><i>▶</i><span><small>動く解説（音が出ます・自動で進みます）</small><b>${esc(m.title)}</b><small>${esc(m.sub)}</small></span></button>`:""}
+/* 高校生物プログラム（seibutu）の「動く図でくわしく知る」を、このページの上に開く。ANIME[番号].more で指定 */
+function moreBtn(u,si){const m=(mov(u)||{}).more,a=m&&m.secs[si];return a?`<div class="krmore">${a.map(([c,t])=>`<button class="btn" data-kairo="${esc(m.name)}" data-ch="${c}">🔍 動く図でくわしく：${esc(t)}</button>`).join("")}</div>`:""}
+let krLoad=false;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-kairo]");if(!b||window.KAIRO_KIT||krLoad)return;
+  const m=mov(UNITS[st.u]).more;krLoad=true;
+  ["koe.css","kairo/kairo.css"].forEach(f=>{const l=document.createElement("link");l.rel="stylesheet";l.href=m.base+f;document.head.appendChild(l)});
+  const s=document.createElement("script");s.src=m.base+"kairo/kairo.js";s.onload=()=>{krLoad=false;b.click()};s.onerror=()=>{krLoad=false;location.href=m.page};document.head.appendChild(s)});
 function flow(u){
   const rd=store.get("read:"+u.id,[]);
   return head(u)+`<div class="catch">${fmt(u.catch)}</div>`+band(u)+movBtn(u)+
   `<p class="howto">「🔊 音声解説」で、めたんが読み上げます（最後まで聞くと「読んだ」になります）。赤い字は右下の「赤シート」で隠し、タップでめくれます。</p>`+
-  u.flow.map((s,si)=>`<section class="card"><h3>${esc(s.h)}</h3><button class="btn vobtn" data-act="voice" data-sec="${si}">🔊 音声解説を聞く</button>${talk(s.talk)}${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${s.img?`<img class="sumimg" data-act="zoom" src="${esc(s.img)}" alt="${esc(s.imgAlt||s.h)}" loading="lazy">`:""}${figBox(s)}${simBox(s,u,si)}${talk(s.talk2)}${s.fig?`<figure class="fig2"><figcaption>${esc(s.fig.title)}</figcaption><div class="scroll">${s.fig.svg}</div>${s.fig.note?`<p class="howto">${esc(s.fig.note)}</p>`:""}</figure>`:""}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${kpTable(s)}<div class="secbtns"><button class="btn secmini" data-act="mini" data-sec="${si}">${miniLabel(u,si)}</button><button class="btn donebtn ${rd.includes(si)?"on":""}" data-act="done" data-sec="${si}">${rd.includes(si)?"✓ 読んだ":"□ 読んだ"}</button></div></section>`).join("")+
+  u.flow.map((s,si)=>`<section class="card"><h3>${esc(s.h)}</h3><button class="btn vobtn" data-act="voice" data-sec="${si}">🔊 音声解説を聞く</button>${moreBtn(u,si)}${talk(s.talk)}${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${s.img?`<img class="sumimg" data-act="zoom" src="${esc(s.img)}" alt="${esc(s.imgAlt||s.h)}" loading="lazy">`:""}${figBox(s)}${simBox(s,u,si)}${talk(s.talk2)}${s.fig?`<figure class="fig2"><figcaption>${esc(s.fig.title)}</figcaption><div class="scroll">${s.fig.svg}</div>${s.fig.note?`<p class="howto">${esc(s.fig.note)}</p>`:""}</figure>`:""}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${kpTable(s)}<div class="secbtns"><button class="btn secmini" data-act="mini" data-sec="${si}">${miniLabel(u,si)}</button><button class="btn donebtn ${rd.includes(si)?"on":""}" data-act="done" data-sec="${si}">${rd.includes(si)?"✓ 読んだ":"□ 読んだ"}</button></div></section>`).join("")+
   (u.tables||[]).map(t=>`<section class="card"><h3>${esc(t.title)}</h3><div class="scroll"><table><thead><tr>${t.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`).join("")+
   endBox(u);
 }
