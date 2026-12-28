@@ -213,11 +213,14 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 .vosum h5{font-size:17px;margin:12px 0 6px}
 @media(prefers-reduced-motion:reduce){.vopop,.votbl tr{animation:none}}
 /* 動く解説 */
-body:has(.vo.mov.on) #gamba-ai-host{display:none!important} /* 小さい画面で、ボタンに重なるため */
+body:has(.vo.mov.on,.kov) #gamba-ai-host{display:none!important} /* 小さい画面で、ボタンに重なるため */
 .vofig{max-width:600px;margin:0 auto 10px;border-radius:16px;overflow:hidden;border:2px solid var(--line);line-height:0}.vofig svg{display:block;width:100%;height:auto}
 .vo.mov .vosub{max-width:600px;margin:0 auto;min-height:5.4em;font-size:18px;line-height:1.75;padding:10px 14px}
 .movbtn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--paper);border:3px solid var(--red);border-radius:16px;padding:12px 16px;margin:0 0 16px;line-height:1.5}
 .movbtn>i{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:light-dark(#fff,#24232b);font-style:normal;font-size:22px;padding-left:4px}
+/* 動く図の黒板の行（.kln.pop）が、このページの .pop で消えないようにする */
+.kov .kln.pop{position:static;display:block;z-index:auto;background:none}
+.krmore{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.krmore .btn{font-size:15px;min-height:44px;padding:4px 14px;line-height:1.4}
 .movbtn b{display:block;font-size:19px;color:var(--red)}.movbtn small{display:block;font-size:14px;color:var(--sub)}
 .secbtns{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:12px}
 .secbtns .btn{min-height:48px;font-size:16px;padding:4px 8px}
@@ -3774,6 +3777,7 @@ MONDAI[21]={
 /* 動く解説（🎬）の部品。各単元の絵は anime/uNN.js に書く。
    ANIME[単元番号]={title, sub, lines:[…]}　lines の1つが1文で、声と絵がいっしょに自動で進む。
      t：字幕（[[語句]] は最後の表に出る）　say：読みを変えたいときだけ書く
+     more：高校生物プログラムの動く図を、説明カードから開く（u17.js を参照）
      sum：最後の表（[語句, 意味]）。なければ字幕の [[語句]] から作る
      sc：場面の名前（ANIME_DRAW）　k：[[秒, 進み具合], …]（声が始まってからの秒数）　o：場面の設定　hold：次の文までの間（ミリ秒）
    文を変えたら tools/gen-audio.js で音声を作り直し、k の秒数も合わせる。 */
@@ -4071,6 +4075,9 @@ D.u17_graph=(t,s,o)=>{
 ANIME[17]={
   title:"免疫のリレー", sub:"食べる → 伝える → 司令 → 攻撃 の順番がわかります（約2分半）",
   sum:[["食作用","好中球・マクロファージ・樹状細胞が、異物を食べて分解すること。"],["樹状細胞","食べた異物の情報を、ヘルパーT細胞に伝える。"],["ヘルパーT細胞","司令役で、B細胞やキラーT細胞をはたらかせる。"],["抗体","B細胞が変わった形質細胞が作り、抗原にくっつく。"],["体液性免疫","抗体がはたらく免疫。"],["キラーT細胞","感染した細胞を、直接こわす。"],["細胞性免疫","キラーT細胞などが、直接こわす免疫。"],["免疫記憶","記憶細胞が残り、2回目は速く、強くはたらくこと。"],["予防接種","ワクチンで、先に記憶細胞を作っておく方法。"]],
+  /* 高校生物プログラムの「免疫のしくみ」。secs：{カードの番号:[[章の番号, 名前], …]} */
+  more:{name:"meneki",base:"https://realizefield.github.io/seibutu/koe/",page:"https://realizefield.github.io/seibutu/K3-6_meneki.html",
+    secs:{0:[[0,"三重の守り"]],1:[[1,"自然免疫"]],2:[[2,"ヘルパーT細胞"],[3,"抗体"],[4,"キラーT細胞"]],3:[[5,"免疫記憶"],[6,"ワクチンと血清療法"]]}},
   lines:[
     {t:"免疫は、細胞の名前がたくさん出てきて、こんがらがりますよね。",sc:"u17_cast",hold:300,o:{cap:"名前が、たくさん"}},
     {t:"でも、仕事の順番がわかれば、1本のリレーになります。",sc:"u17_map",k:[[1.2,0],[4,6]],hold:1200,o:{cap:"リレーの順番",all:1}},
@@ -4148,11 +4155,18 @@ function simBox(s,u,si){const S=s.sim&&typeof SIMS!=="undefined"&&SIMS[s.sim];re
 /* 動く解説（anime/uNN.js）：1回押すと、声と絵が最後まで自動で進む */
 const mov=u=>typeof ANIME!=="undefined"&&ANIME[u.no]||null;
 function movBtn(u){const m=mov(u);return m?`<button class="movbtn" data-act="movie"><i>▶</i><span><small>動く解説（音が出ます・自動で進みます）</small><b>${esc(m.title)}</b><small>${esc(m.sub)}</small></span></button>`:""}
+/* 高校生物プログラム（seibutu）の「動く図でくわしく知る」を、このページの上に開く。ANIME[番号].more で指定 */
+function moreBtn(u,si){const m=(mov(u)||{}).more,a=m&&m.secs[si];return a?`<div class="krmore">${a.map(([c,t])=>`<button class="btn" data-kairo="${esc(m.name)}" data-ch="${c}">🔍 動く図でくわしく：${esc(t)}</button>`).join("")}</div>`:""}
+let krLoad=false;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-kairo]");if(!b||window.KAIRO_KIT||krLoad)return;
+  const m=mov(UNITS[st.u]).more;krLoad=true;
+  ["koe.css","kairo/kairo.css"].forEach(f=>{const l=document.createElement("link");l.rel="stylesheet";l.href=m.base+f;document.head.appendChild(l)});
+  const s=document.createElement("script");s.src=m.base+"kairo/kairo.js";s.onload=()=>{krLoad=false;b.click()};s.onerror=()=>{krLoad=false;location.href=m.page};document.head.appendChild(s)});
 function flow(u){
   const rd=store.get("read:"+u.id,[]);
   return head(u)+`<div class="catch">${fmt(u.catch)}</div>`+band(u)+movBtn(u)+
   `<p class="howto">「🔊 音声解説」で、めたんが読み上げます（最後まで聞くと「読んだ」になります）。赤い字は右下の「赤シート」で隠し、タップでめくれます。</p>`+
-  u.flow.map((s,si)=>`<section class="card"><h3>${esc(s.h)}</h3><button class="btn vobtn" data-act="voice" data-sec="${si}">🔊 音声解説を聞く</button>${talk(s.talk)}${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${s.img?`<img class="sumimg" data-act="zoom" src="${esc(s.img)}" alt="${esc(s.imgAlt||s.h)}" loading="lazy">`:""}${figBox(s)}${simBox(s,u,si)}${talk(s.talk2)}${s.fig?`<figure class="fig2"><figcaption>${esc(s.fig.title)}</figcaption><div class="scroll">${s.fig.svg}</div>${s.fig.note?`<p class="howto">${esc(s.fig.note)}</p>`:""}</figure>`:""}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${kpTable(s)}<div class="secbtns"><button class="btn secmini" data-act="mini" data-sec="${si}">${miniLabel(u,si)}</button><button class="btn donebtn ${rd.includes(si)?"on":""}" data-act="done" data-sec="${si}">${rd.includes(si)?"✓ 読んだ":"□ 読んだ"}</button></div></section>`).join("")+
+  u.flow.map((s,si)=>`<section class="card"><h3>${esc(s.h)}</h3><button class="btn vobtn" data-act="voice" data-sec="${si}">🔊 音声解説を聞く</button>${moreBtn(u,si)}${talk(s.talk)}${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${s.img?`<img class="sumimg" data-act="zoom" src="${esc(s.img)}" alt="${esc(s.imgAlt||s.h)}" loading="lazy">`:""}${figBox(s)}${simBox(s,u,si)}${talk(s.talk2)}${s.fig?`<figure class="fig2"><figcaption>${esc(s.fig.title)}</figcaption><div class="scroll">${s.fig.svg}</div>${s.fig.note?`<p class="howto">${esc(s.fig.note)}</p>`:""}</figure>`:""}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${kpTable(s)}<div class="secbtns"><button class="btn secmini" data-act="mini" data-sec="${si}">${miniLabel(u,si)}</button><button class="btn donebtn ${rd.includes(si)?"on":""}" data-act="done" data-sec="${si}">${rd.includes(si)?"✓ 読んだ":"□ 読んだ"}</button></div></section>`).join("")+
   (u.tables||[]).map(t=>`<section class="card"><h3>${esc(t.title)}</h3><div class="scroll"><table><thead><tr>${t.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`).join("")+
   endBox(u);
 }
