@@ -1,9 +1,9 @@
 {
  "title": "生物基礎",
  "subject": "生物基礎",
- "green": "light-dark(#0f766e,#5eead4)",
- "greenbg": "light-dark(#e0f5f1,#16302c)",
- "hd": "light-dark(#0f766e,#134e48)",
+ "green": "light-dark(#2f7d5b,#7fd6ad)",
+ "greenbg": "light-dark(#e6f4ec,#1b3127)",
+ "hd": "light-dark(#d6273a,#8f1d2b)",
  "pdfKakunin": "../pdf/seibutu-kakunin-text.pdf",
  "pdfEnsyu": "../pdf/seibutu-ensyu-text.pdf",
  "store": "seibutu",
