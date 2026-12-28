@@ -1,34 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 180" role="img" aria-label="DNAの塩基対：A-T、G-Cが向かい合って結合している二重らせんの模式図" style="max-width:460px;display:block;margin:0 auto;">
-          <!-- 左の鎖（骨格） -->
-          <rect x="14" y="0" width="22" height="180" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
-          <text x="25" y="94" font-size="10" text-anchor="middle" fill="#0369a1" font-weight="700" transform="rotate(-90,25,94)">糖・リン酸の鎖</text>
-          <!-- 右の鎖（骨格） -->
-          <rect x="424" y="0" width="22" height="180" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
-          <text x="435" y="94" font-size="10" text-anchor="middle" fill="#0369a1" font-weight="700" transform="rotate(90,435,94)">糖・リン酸の鎖</text>
-
-          <!-- 塩基対1: A - T -->
-          <rect x="44" y="16" width="54" height="32" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-          <text x="71" y="36" font-size="16" font-weight="800" text-anchor="middle" fill="#dc2626">A</text>
-          <!-- 結合線 -->
-          <line x1="98" y1="32" x2="162" y2="32" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
-          <text x="130" y="28" font-size="10" fill="#94a3b8" text-anchor="middle">水素結合</text>
-          <rect x="162" y="16" width="54" height="32" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-          <text x="189" y="36" font-size="16" font-weight="800" text-anchor="middle" fill="#2563eb">T</text>
-          <text x="245" y="36" font-size="13" font-weight="800" fill="#15803d">← A と T はペア</text>
-
-          <!-- 塩基対2: G - C -->
-          <rect x="44" y="72" width="54" height="32" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
-          <text x="71" y="92" font-size="16" font-weight="800" text-anchor="middle" fill="#059669">G</text>
-          <line x1="98" y1="88" x2="162" y2="88" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
-          <rect x="162" y="72" width="54" height="32" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
-          <text x="189" y="92" font-size="16" font-weight="800" text-anchor="middle" fill="#ca8a04">C</text>
-          <text x="245" y="92" font-size="13" font-weight="800" fill="#15803d">← G と C はペア</text>
-
-          <!-- 塩基対3: T - A -->
-          <rect x="44" y="128" width="54" height="32" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-          <text x="71" y="148" font-size="16" font-weight="800" text-anchor="middle" fill="#2563eb">T</text>
-          <line x1="98" y1="144" x2="162" y2="144" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
-          <rect x="162" y="128" width="54" height="32" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-          <text x="189" y="148" font-size="16" font-weight="800" text-anchor="middle" fill="#dc2626">A</text>
-          <text x="245" y="148" font-size="13" fill="#64748b">（Tの相手はA）</text>
-        </svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 190" role="img" aria-label="DNAの塩基対：アデニン（A）とチミン（T）、グアニン（G）とシトシン（C）が向かい合って結びついている模式図" font-family="'Zen Maru Gothic','Hiragino Sans','Noto Sans JP',sans-serif">
+  <rect width="460" height="190" fill="#fff"/>
+  <rect x="4" y="3" width="22" height="184" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="15" y="95" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#0369a1" font-weight="700" transform="rotate(-90,15,95)">糖・リン酸の鎖</text>
+  <rect x="434" y="3" width="22" height="184" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="445" y="95" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#0369a1" font-weight="700" transform="rotate(90,445,95)">糖・リン酸の鎖</text>
+  <line x1="26" y1="36" x2="434" y2="36" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="172" y="26" width="116" height="20" fill="#fff"/>
+  <line x1="172" y1="36" x2="288" y2="36" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="230" y="28" font-size="12" fill="#475569" text-anchor="middle">水素結合</text>
+  <rect x="44" y="12" width="128" height="48" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="70" y="45" font-size="24" font-weight="800" text-anchor="middle" fill="#b91c1c">A</text>
+  <text x="126" y="42" font-size="17" font-weight="700" text-anchor="middle" fill="#b91c1c">アデニン</text>
+  <rect x="288" y="12" width="128" height="48" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="314" y="45" font-size="24" font-weight="800" text-anchor="middle" fill="#1d4ed8">T</text>
+  <text x="370" y="42" font-size="17" font-weight="700" text-anchor="middle" fill="#1d4ed8">チミン</text>
+  <line x1="26" y1="94" x2="434" y2="94" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="172" y="84" width="116" height="20" fill="#fff"/>
+  <line x1="172" y1="94" x2="288" y2="94" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4"/>
+  <rect x="44" y="70" width="128" height="48" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+  <text x="70" y="103" font-size="24" font-weight="800" text-anchor="middle" fill="#047857">G</text>
+  <text x="126" y="100" font-size="17" font-weight="700" text-anchor="middle" fill="#047857">グアニン</text>
+  <rect x="288" y="70" width="128" height="48" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="314" y="103" font-size="24" font-weight="800" text-anchor="middle" fill="#a16207">C</text>
+  <text x="370" y="100" font-size="17" font-weight="700" text-anchor="middle" fill="#a16207">シトシン</text>
+  <line x1="26" y1="152" x2="434" y2="152" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="172" y="142" width="116" height="20" fill="#fff"/>
+  <line x1="172" y1="152" x2="288" y2="152" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4"/>
+  <rect x="44" y="128" width="128" height="48" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="70" y="161" font-size="24" font-weight="800" text-anchor="middle" fill="#1d4ed8">T</text>
+  <text x="126" y="158" font-size="17" font-weight="700" text-anchor="middle" fill="#1d4ed8">チミン</text>
+  <rect x="288" y="128" width="128" height="48" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="314" y="161" font-size="24" font-weight="800" text-anchor="middle" fill="#b91c1c">A</text>
+  <text x="370" y="158" font-size="17" font-weight="700" text-anchor="middle" fill="#b91c1c">アデニン</text>
+</svg>
