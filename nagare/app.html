@@ -212,6 +212,13 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 .vosum{margin-top:10px}
 .vosum h5{font-size:17px;margin:12px 0 6px}
 @media(prefers-reduced-motion:reduce){.vopop,.votbl tr{animation:none}}
+/* 動く解説 */
+body:has(.vo.mov.on) #gamba-ai-host{display:none!important} /* 小さい画面で、ボタンに重なるため */
+.vofig{max-width:600px;margin:0 auto 10px;border-radius:16px;overflow:hidden;border:2px solid var(--line);line-height:0}.vofig svg{display:block;width:100%;height:auto}
+.vo.mov .vosub{max-width:600px;margin:0 auto;min-height:5.4em;font-size:18px;line-height:1.75;padding:10px 14px}
+.movbtn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--paper);border:3px solid var(--red);border-radius:16px;padding:12px 16px;margin:0 0 16px;line-height:1.5}
+.movbtn>i{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:light-dark(#fff,#24232b);font-style:normal;font-size:22px;padding-left:4px}
+.movbtn b{display:block;font-size:19px;color:var(--red)}.movbtn small{display:block;font-size:14px;color:var(--sub)}
 .secbtns{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:12px}
 .secbtns .btn{min-height:48px;font-size:16px;padding:4px 8px}
 .card>.vobtn{display:block;width:100%;min-height:46px;margin:0 0 12px;background:var(--greenbg)}
@@ -352,9 +359,12 @@ function hsInit(){document.querySelectorAll(".ofig").forEach(fg=>{const d=fg.que
   msg.innerHTML=`<b>${esc(h[0])}</b>${h[1]?"<br>"+fmt(h[1]):""}`;msg.classList.add("on")}));
  const all=fg.querySelector(".hsall");if(all)all.addEventListener("click",()=>{const on=all.classList.toggle("on");fg.querySelector(".hsans").classList.toggle("show",on);all.textContent=on?"答えをかくす":"答えを全部見る"})})}
 function simBox(s,u,si){const S=s.sim&&typeof SIMS!=="undefined"&&SIMS[s.sim];return S?`<div class="sim" data-sim="${esc(s.sim)}"><h5>${esc(S.title)}</h5>${S.html}</div>`:""}
+/* 動く解説（anime/uNN.js）：1回押すと、声と絵が最後まで自動で進む */
+const mov=u=>typeof ANIME!=="undefined"&&ANIME[u.no]||null;
+function movBtn(u){const m=mov(u);return m?`<button class="movbtn" data-act="movie"><i>▶</i><span><small>動く解説（音が出ます・自動で進みます）</small><b>${esc(m.title)}</b><small>${esc(m.sub)}</small></span></button>`:""}
 function flow(u){
   const rd=store.get("read:"+u.id,[]);
-  return head(u)+`<div class="catch">${fmt(u.catch)}</div>`+band(u)+
+  return head(u)+`<div class="catch">${fmt(u.catch)}</div>`+band(u)+movBtn(u)+
   `<p class="howto">「🔊 音声解説」で、めたんが読み上げます（最後まで聞くと「読んだ」になります）。赤い字は右下の「赤シート」で隠し、タップでめくれます。</p>`+
   u.flow.map((s,si)=>`<section class="card"><h3>${esc(s.h)}</h3><button class="btn vobtn" data-act="voice" data-sec="${si}">🔊 音声解説を聞く</button>${talk(s.talk)}${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${s.img?`<img class="sumimg" data-act="zoom" src="${esc(s.img)}" alt="${esc(s.imgAlt||s.h)}" loading="lazy">`:""}${figBox(s)}${simBox(s,u,si)}${talk(s.talk2)}${s.fig?`<figure class="fig2"><figcaption>${esc(s.fig.title)}</figcaption><div class="scroll">${s.fig.svg}</div>${s.fig.note?`<p class="howto">${esc(s.fig.note)}</p>`:""}</figure>`:""}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${kpTable(s)}<div class="secbtns"><button class="btn secmini" data-act="mini" data-sec="${si}">${miniLabel(u,si)}</button><button class="btn donebtn ${rd.includes(si)?"on":""}" data-act="done" data-sec="${si}">${rd.includes(si)?"✓ 読んだ":"□ 読んだ"}</button></div></section>`).join("")+
   (u.tables||[]).map(t=>`<section class="card"><h3>${esc(t.title)}</h3><div class="scroll"><table><thead><tr>${t.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`).join("")+
@@ -427,28 +437,42 @@ function sentences(s){const out=[];
   const push=(txt,label)=>{(txt.match(/[^。！？]+[。！？]?/g)||[]).forEach((x,i)=>{if(x.trim())out.push({t:x.trim(),label:i===0?label:""})})};
   s.p.forEach(p=>push(p,""));if(s.point)push(s.point,"ここが大事");if(s.exam)push(s.exam,"テストに出る");return out}
 function voOpen(u,si){
-  const s=u.flow[si];vo={u,si,s,list:sentences(s),i:0,playing:false,shown:[],rate:store.get("rate",1),timers:[]};
-  $("#vo").classList.add("on");document.body.style.overflow="hidden";voRender();voPlay();
+  const m=si==="m"?mov(u):null,s=m?{h:m.title,p:m.lines.map(x=>x.t)}:u.flow[si];vo={u,si,s,mov:m,at:0,list:m?m.lines:sentences(s),i:0,playing:false,shown:[],rate:store.get("rate",1),timers:[]};
+  $("#vo").classList.add("on");$("#vo").classList.toggle("mov",!!m);document.body.style.overflow="hidden";$("#vo").scrollTop=0;voAwake();voRender();voPlay();if(m)voAnim()
 }
-function voClose(){voStop();vo=null;$("#vo").classList.remove("on");document.body.style.overflow=""}
-function voStop(){if(!vo)return;vo.playing=false;vo.timers.forEach(clearTimeout);vo.timers=[];if(vo.au){vo.au.onended=null;vo.au.pause();vo.au=null}if(SYN)SYN.cancel()}
+function voClose(){voStop();vo=null;voAwake();$("#vo").classList.remove("on");document.body.style.overflow=""}
+function voStop(){if(!vo)return;vo.playing=false;vo.timers.forEach(clearTimeout);vo.timers=[];if(vo.au){vo.au.onended=vo.au.onerror=null;vo.au.pause();vo.au=null}if(SYN)SYN.cancel()}
+/* 音声の再生器は1つを使い回す（文ごとに作ると、スマホで2文目から鳴らないことがある） */
+const VOA=new Audio();
+/* 聞いているあいだ、スマホの画面が消えないようにする */
+let voWake=null;
+async function voAwake(){if(!navigator.wakeLock)return;try{if(vo&&!voWake){const w=await navigator.wakeLock.request("screen");if(!vo||voWake)return w.release();voWake=w;w.onrelease=()=>{if(voWake===w)voWake=null}}else if(!vo&&voWake)voWake.release()}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(vo&&!document.hidden)voAwake()});
+/* 動く解説の絵。時計は音声の位置に合わせ、一時停止で絵も止まる */
+const voPaint=()=>{const x=vo.list[vo.i],still=SV.reduce()?99:vo.at;return `<svg viewBox="0 0 480 340" role="img" aria-label="${esc((x.o&&x.o.cap)||strip(x.t))}">${ANIME_DRAW[x.sc](still,AN.prog(x.k,still),x.o||{})}</svg>`};
+function voAnim(){let last=performance.now();const me=vo;requestAnimationFrame(function f(now){if(vo!==me)return;requestAnimationFrame(f);const dt=(now-last)/1000;if(dt<.03)return;last=now;
+  if(!vo.playing||vo.i>=vo.list.length||SV.reduce())return;
+  if(vo.wait)return; /* 音声の読みこみ待ち */
+  vo.at=vo.au&&!vo.au.ended&&!vo.au.paused?Math.max(vo.at,vo.au.currentTime):vo.at+Math.min(dt,.2)*vo.rate;
+  const b=$("#vofig");if(b)b.innerHTML=voPaint()})}
 function voRender(){
   const {s,list,i}=vo, end=i>=list.length, cur=list[Math.min(i,list.length-1)];
   const rows=vo.shown.map(k=>[k,TERMS[k]]);
   $("#voin").innerHTML=`<div class="vohead"><h4>🔊 ${esc(s.h)}</h4><button class="btn ghost" data-vo="close">とじる</button></div>
    <div class="vobar"><i style="width:${Math.min(i,list.length)/list.length*100}%"></i></div>
+   ${end||!vo.mov?"":`<div class="vofig" id="vofig">${voPaint()}</div>`}
    ${end?"":`<div class="vosub">${cur.label?`<span class="chip">${esc(cur.label)}</span><br>`:""}${fmt(cur.t)}</div>`}
-   <div class="voctl">${end?`<button class="btn fill" data-vo="again">▶ もう一度聞く</button>`:`<button class="btn" data-vo="prev" aria-label="前の文">⏮</button><button class="btn fill" data-vo="toggle">${vo.playing?"⏸ 一時停止":"▶ 再生"}</button><button class="btn" data-vo="next" aria-label="次の文">⏭</button>`}
+   <div class="voctl">${end?`<button class="btn fill" data-vo="again">▶ もう一度聞く</button>`:`<button class="btn" data-vo="prev" aria-label="前の文">⏮</button><button class="btn fill" data-vo="toggle">${vo.playing?"⏸ 一時停止":"▶ 再生"}</button><button class="btn" data-vo="next" aria-label="次の文">⏭</button>${vo.mov?`<button class="btn" data-vo="redo">🔁 もう一度</button>`:""}`}
     <button class="btn ghost" data-vo="rate">速さ ${vo.rate===1?"ふつう":vo.rate<1?"ゆっくり":"はやい"}</button></div>
    ${!SYN&&typeof AUDIO==="undefined"?`<p class="howto">このブラウザでは音声が出ません。文字だけ自動で進みます。</p>`:""}
-   ${end?voSummary():`<div class="vopops" id="vopops">${vo.shown.slice(-4).map(k=>popCard(k,false)).join("")}</div>
+   ${end?voSummary():vo.mov?`<p class="credit">音声：VOICEVOX:四国めたん</p>`:`<div class="vopops" id="vopops">${vo.shown.slice(-4).map(k=>popCard(k,false)).join("")}</div>
    ${rows.length?`<h5 style="margin:6px 0">【表】重要語句</h5><div class="scroll"><table class="votbl"><thead><tr><th>重要語句</th><th>ポイント</th></tr></thead><tbody id="votb">${rows.map(([k,t])=>`<tr style="animation:none"><td>${esc(k)}</td><td>${esc(short(t.d))}</td></tr>`).join("")}</tbody></table></div>`:`<div class="scroll"><table class="votbl hide"><tbody id="votb"></tbody></table></div>`}`}`;
 }
 function popCard(k,anim){const t=TERMS[k];return `<div class="vopop" ${anim?"":'style="animation:none"'}><b>${esc(k)}</b><small>${esc(t.r)}${t.y?"　"+esc(t.y):""}</small><p>${esc(short(t.d))}</p></div>`}
-function voSummary(){const rows=kpRows(vo.s);
+function voSummary(){const rows=vo.mov&&vo.mov.sum?vo.mov.sum.map(([k,d])=>[k,{r:TERMS[k].r,d}]):kpRows(vo.s);
   return `<div class="vosum card"><h3>📋 重要ポイントの整理</h3>${rows.length?`<div class="scroll"><table class="votbl"><thead><tr><th>重要語句</th><th>ポイント</th></tr></thead><tbody>${rows.map(([k,t],n)=>`<tr style="animation-delay:${n*.12}s"><td>${esc(k)}<br><small>${esc(t.r)}</small></td><td>${esc(short(t.d))}</td></tr>`).join("")}</tbody></table></div>`:""}
    ${vo.s.point?`<div class="point">${fmt(vo.s.point)}</div>`:""}${vo.s.exam?`<div class="exam">${fmt(vo.s.exam)}</div>`:""}
-   <div class="row" style="justify-content:center;margin-top:12px"><button class="btn secmini" data-vo="mini">このカードのミニテスト</button><button class="btn ghost" data-vo="close">とじる</button></div></div><p class="credit">音声：VOICEVOX:四国めたん</p>`}
+   <div class="row" style="justify-content:center;margin-top:12px"><button class="btn secmini" data-vo="mini">${vo.mov?"✏️ ミニテスト（5問）":"このカードのミニテスト"}</button><button class="btn ghost" data-vo="close">とじる</button></div></div><p class="credit">音声：VOICEVOX:四国めたん</p>`}
 function voShowTerm(k){
   if(!vo||vo.shown.includes(k))return;vo.shown.push(k);
   const box=$("#vopops");if(box){box.insertAdjacentHTML("beforeend",popCard(k,true));while(box.children.length>4)box.firstElementChild.remove()}
@@ -456,31 +480,36 @@ function voShowTerm(k){
 }
 function voSpeak(){
   if(!vo||!vo.playing)return;
-  if(vo.i>=vo.list.length){vo.playing=false;markRead(vo.u,vo.si,true);const db=document.querySelector(`.donebtn[data-sec="${vo.si}"]`);if(db){db.classList.add("on");db.textContent="✓ 読んだ"}refreshStat(vo.u);renderTabs();voRender();return}
-  voRender();
+  if(vo.i>=vo.list.length){vo.playing=false;if(vo.mov){voRender();return}markRead(vo.u,vo.si,true);const db=document.querySelector(`.donebtn[data-sec="${vo.si}"]`);if(db){db.classList.add("on");db.textContent="✓ 読んだ"}refreshStat(vo.u);renderTabs();voRender();return}
+  vo.at=0;voRender();
   const cur=vo.list[vo.i], keys=keysIn({t:cur.t}).filter(k=>!vo.shown.includes(k));
   const txt=(cur.label?cur.label+"。":"")+sayText(cur.t);
   const dur=Math.max(1500,txt.length*150/vo.rate);
   keys.forEach((k,n)=>vo.timers.push(setTimeout(()=>voShowTerm(k),400+n*Math.min(1400,dur/(keys.length+1)))));
-  const next=()=>{if(!vo||!vo.playing)return;vo.timers.push(setTimeout(()=>{if(!vo||!vo.playing)return;vo.i++;voSpeak()},350))};
+  const next=()=>{if(!vo||!vo.playing)return;vo.timers.push(setTimeout(()=>{if(!vo||!vo.playing)return;vo.i++;voSpeak()},cur.hold||350))};
   const af=`${vo.u.id}_${vo.si}_${vo.i}.mp3`;
-  if(typeof AUDIO!=="undefined"&&AUDIO.includes(af)){const au=new Audio("audio/"+af);au.playbackRate=vo.rate;au.onended=next;au.onerror=()=>vo.timers.push(setTimeout(next,dur));vo.au=au;au.play().catch(()=>vo.timers.push(setTimeout(next,dur)));return}
+  if(typeof AUDIO!=="undefined"&&AUDIO.includes(af)){const au=VOA,me=vo,i=vo.i;let ng=false;
+    /* 音が出ないときは、文字と絵だけで進む */
+    const bad=()=>{if(ng||vo!==me||vo.i!==i||vo.au!==au||!vo.playing)return;ng=true;vo.wait=false;vo.au=null;vo.timers.push(setTimeout(next,dur))};
+    vo.wait=true;au.src="audio/"+af;au.defaultPlaybackRate=au.playbackRate=vo.rate;au.onplaying=()=>{if(vo===me)vo.wait=false};au.onended=next;au.onerror=bad;vo.au=au;au.play().catch(e=>{if(e.name!=="AbortError")bad()});return}
+  vo.wait=false;
   if(SYN){const ut=new SpeechSynthesisUtterance(txt);ut.lang="ja-JP";ut.rate=vo.rate;const v=SYN.getVoices().find(v=>/^ja/i.test(v.lang));if(v)ut.voice=v;
     ut.onend=next;ut.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled")next()};vo.ut=ut;SYN.speak(ut)}
   else vo.timers.push(setTimeout(next,dur));
 }
 function voPlay(){if(!vo)return;if(vo.i>=vo.list.length){vo.i=0;vo.shown=[]}voStop();vo.playing=true;voSpeak()}
 function voGo(d){if(!vo)return;const was=vo.playing;voStop();vo.i=Math.max(0,Math.min(vo.list.length-1,vo.i+d));
-  keysIn({t:vo.list.slice(0,vo.i).map(x=>x.t).join("")}).forEach(k=>{if(!vo.shown.includes(k))vo.shown.push(k)});
+  vo.at=0;keysIn({t:vo.list.slice(0,vo.i).map(x=>x.t).join("")}).forEach(k=>{if(!vo.shown.includes(k))vo.shown.push(k)});
   if(was){vo.playing=true;voSpeak()}else voRender()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-vo]");if(!b||!vo)return;e.stopPropagation();
   const a=b.dataset.vo;
   if(a==="close")voClose();
   else if(a==="toggle"){if(vo.playing){voStop();voRender()}else voPlay()}
   else if(a==="prev")voGo(-1);else if(a==="next")voGo(1);
+  else if(a==="redo"){voStop();voPlay()}
   else if(a==="again"){vo.i=0;vo.shown=[];voPlay()}
   else if(a==="rate"){vo.rate=vo.rate===1?1.25:vo.rate>1?0.8:1;store.set("rate",vo.rate);const was=vo.playing;voStop();if(was){vo.playing=true;voSpeak()}else voRender()}
-  else if(a==="mini"){const u=vo.u,si=vo.si;voClose();miniOpen(u,si)}
+  else if(a==="mini"){const u=vo.u,si=vo.si;voClose();miniOpen(u,si==="m"?null:si)}
 },true);
 if(SYN&&SYN.onvoiceschanged!==undefined)SYN.onvoiceschanged=()=>{};
 
@@ -686,6 +715,7 @@ document.addEventListener("click",e=>{
     case "close":closePop();return;
     case "mini":miniOpen(u,d.sec!=null?+d.sec:null);return;
     case "voice":voOpen(u,+d.sec);return;
+    case "movie":voOpen(u,"m");return;
     case "done":{const si=+d.sec,on=!store.get("read:"+u.id,[]).includes(si);markRead(u,si,on);el.classList.toggle("on",on);el.textContent=on?"✓ 読んだ":"□ 読んだ";refreshStat(u);renderTabs();return}
     case "zoom":$("#popBox").innerHTML=`<div style="overflow:auto;max-height:72vh;border-radius:10px"><img src="${el.src}" alt="" style="width:200%;max-width:none;display:block"></div><p class="howto">指で動かして見られます。</p><div class="row" style="justify-content:flex-end"><button class="btn fill" data-act="close">とじる</button></div>`;$("#pop").classList.add("on");return;
   }
