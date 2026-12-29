@@ -10,7 +10,9 @@ const d=fs.readFileSync(__dirname+"/data.js","utf8")+"\n"+ud+"\nUNITS.sort((a,b)
   an=fs.existsSync(__dirname+"/anime")?fs.readdirSync(__dirname+"/anime").filter(f=>f.endsWith(".js")).sort().map(f=>fs.readFileSync(__dirname+"/anime/"+f,"utf8")).join("\n"):"",site=JSON.parse(fs.readFileSync(__dirname+"/site.json","utf8")),
   a=fs.readFileSync(__dirname+"/app.html","utf8").replace(/\{\{(\w+)\}\}/g,(m,k)=>{if(!(k in site))throw new Error("site.json に "+k+" がありません");return site[k]});
 const au=fs.existsSync(__dirname+"/audio/manifest.json")?"const AUDIO="+JSON.stringify(Object.keys(JSON.parse(fs.readFileSync(__dirname+"/audio/manifest.json","utf8"))))+";\n":"";
-fs.writeFileSync(__dirname+"/index.html",a.replace('/*__DATA__*/',()=>au+d+mo+"\n"+an));
+/* ruidai/：過去問の年度別の類題（ruidai.html を作る）。このフォルダがない科目では、リンクが出ない */
+const ru=fs.existsSync(__dirname+"/ruidai")?"\nconst RUIDAI=1;":"";
+fs.writeFileSync(__dirname+"/index.html",a.replace('/*__DATA__*/',()=>au+d+mo+"\n"+an+ru));
 /* チェック：説明のない語句、選択肢の重複 */
 eval(d.replace(/^const /gm,'var ')+';global.T=TERMS;global.U=UNITS');
 if(mo)eval(mo.replace('const MONDAI','global.MONDAI'));
@@ -35,3 +37,4 @@ if(an)Object.entries(ANIME).forEach(([no,a])=>{const u=U.find(u=>u.no==no);
     (x.t.match(/\[\[(.+?)\]\]/g)||[]).forEach(m=>T[m.slice(2,-2).split("=").pop()]||console.log("動く解説：説明のない語句",m));
     if(!fs.existsSync(__dirname+`/audio/${u.id}_m_${i}.mp3`))console.log("動く解説：音声なし",u.id,i)});
   console.log("動く解説",u.id,a.lines.length+"文")});
+if(ru)require("./ruidai/build.js")(a.match(/<style>[\s\S]*?<\/style>/)[0],U,site);
