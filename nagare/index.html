@@ -232,6 +232,17 @@ body:has(.vo.mov.on,.kov) #gamba-ai-host{display:none!important} /* 小さい画
 .kp summary{cursor:pointer;font-weight:900;color:var(--green);min-height:40px;display:flex;align-items:center}
 .kp table{margin:4px 0 10px}
 
+/* 単元ごとのテキストと確認テスト（text/ のある科目だけで使う） */
+.txbar{background:var(--paper);border:2px solid var(--green);border-radius:16px;padding:2px 14px;margin:0 0 16px}
+.txbar summary{cursor:pointer;font-weight:900;color:var(--green);font-size:16.5px;line-height:1.4;padding:10px 0}
+.txbar ul{list-style:none;margin:0;padding:0 0 6px}
+.txbar li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 0;border-top:1px solid var(--line)}
+.txbar li span{flex:1 1 250px;line-height:1.45}.txbar li b{display:block}.txbar li small{color:var(--sub);font-size:13.5px}
+.txbar a{flex:0 0 auto;min-width:104px;display:flex;align-items:center;justify-content:center;min-height:46px;padding:4px 12px;border:2px solid var(--green);border-radius:12px;background:var(--greenbg);color:var(--green);font-weight:900;font-size:16px;text-decoration:none}
+.txbar p{margin:0 0 10px}.txbar a.all{display:inline;min-height:0;padding:0;border:0;background:none;font-size:14px;font-weight:700;text-decoration:underline}
+.txbar a[data-print]{background:var(--paper)}
+@media(max-width:600px){.txbar a{flex:1 1 0}}
+
 /* 練習問題・確認問題・計算トレーニング（mondai/ のある科目だけで使う） */
 :root{--blue:light-dark(#2d6cc0,#8db9f5);--bluebg:light-dark(#e6f0fc,#1c2a3d)}
 .modes button.ext,.modes a.ext{border-color:var(--gold);color:var(--gold)}
@@ -301,6 +312,7 @@ body:has(.vo.mov.on,.kov) #gamba-ai-host{display:none!important} /* 小さい画
 </div></header>
 <div class="wrap">
   <nav class="modes" id="modes" role="tablist"></nav>
+  <details class="txbar hide" id="txbar"></details>
   <main id="main"></main>
 </div>
 <div class="fab" id="fab">
@@ -2560,6 +2572,7 @@ SIMS.u21_alien = {
 };
 
 UNITS.sort((a,b)=>a.no-b.no);
+const TEXTS=["1-ensyu","1-kakunin","1","2-ensyu","2-kakunin","2","3-ensyu","3-kakunin","3","4-ensyu","4-kakunin","4","5-ensyu","5-kakunin","5","6-ensyu","6-kakunin","6","7-ensyu","7-kakunin","7","8-ensyu","8-kakunin","8","9-ensyu","9-kakunin","9","10-ensyu","10-kakunin","10","11-ensyu","11-kakunin","11","12-ensyu","12-kakunin","12","13-ensyu","13-kakunin","13","14-ensyu","14-kakunin","14","15-ensyu","15-kakunin","15","16-ensyu","16-kakunin","16","17-ensyu","17-kakunin","17","18-ensyu","18-kakunin","18","19-ensyu","19-kakunin","19","20-ensyu","20-kakunin","20","21-ensyu","21-kakunin","21"];
 const MONDAI={};
 /* 単元1 の練習問題（w：⟦ ⟧が空欄。行頭の＊は順番が入れかわってもよい）・確認問題（a：正解の番号、0から） */
 MONDAI[1]={
@@ -4859,8 +4872,21 @@ function renderTabs(){
   const gs=GROUPS.filter(([n,f])=>UNITS.some(f)), cur=gs.findIndex(([n,f])=>f(UNITS[st.u])), sel=st.era!=null&&st.era<gs.length?st.era:cur;
   $("#units").innerHTML=`<div class="eratabs" role="tablist" aria-label="分野">${gs.map(([n],k)=>`<button role="tab" data-era="${k}" aria-selected="${k===sel}">${n}${k===cur&&k!==sel?"<i>●</i>":""}</button>`).join("")}</div>`+
     `<div class="erarow">${UNITS.map((u,i)=>gs[sel][1](u)?btn(u,i):"").join("")}</div>`;
+  renderText();
   $("#modes").innerHTML=MODES.filter(([k])=>k!=="calc"||hasCalc(UNITS[st.u])).map(([k,n])=>`<button role="tab" class="${k==="practice"||k==="check"?"ext":""}" aria-selected="${k==st.m}" data-m="${k}">${n}</button>`+(k==="check"?`<a class="ext" href="print/u${String(UNITS[st.u].no).padStart(2,"0")}.pdf" target="_blank">🖨 プリント</a>`:"")).join("");
 }
+/* テキストと確認テスト（text/uNN.pdf）。「見る」は新しいタブ、「印刷」はパソコンなら印刷の画面を直接開く */
+const TXK=[["-kakunin","📘 確認テキスト","くわしい説明と4択テスト（答えつき）"],["","📝 要点テキストと確認テスト","A4の紙1枚。表が要点、裏がテスト10問（答えつき）"],["-ensyu","✍️ 演習テキスト","試験と同じマーク式の問題（答えつき）"]];
+function renderText(){const n=UNITS[st.u].no,fs=typeof TEXTS!=="undefined"&&st.m!=="prog"?TXK.filter(k=>TEXTS.includes(n+k[0])):[],el=$("#txbar");
+  el.classList.toggle("hide",!fs.length);el.open=st.m==="flow";
+  el.innerHTML=fs.length?`<summary>第${n}講のテキスト・確認テスト</summary><ul>${fs.map(([k,t,d])=>{const f=`href="text/u${String(n).padStart(2,"0")}${k}.pdf" target="_blank" rel="noopener"`,nm=t.replace(/^\S+ /,"");return `<li><span><b>${t}</b><small>${d}</small></span><a ${f} aria-label="${nm}を見る">📖 見る</a><a ${f} data-print aria-label="${nm}を印刷する">🖨 印刷</a></li>`}).join("")}</ul><p><a class="all" href="text/all.pdf" target="_blank" rel="noopener">要点テキストと確認テストを、全単元まとめて開く（印刷用）</a></p>`:""}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-print]");
+  /* スマホ・タブレットや、PDFを中で開けないブラウザでは、ふつうにPDFを開く（そこから印刷する） */
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!navigator.pdfViewerEnabled||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+  e.preventDefault();const old=$("#prf");if(old)old.remove();
+  const i=document.createElement("iframe");i.id="prf";i.title="印刷用";i.style.cssText="position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0";
+  i.onload=()=>setTimeout(()=>{try{i.contentWindow.focus();i.contentWindow.print()}catch(x){location.href=a.href}},300);
+  i.src=a.href;document.body.append(i);toast("印刷の画面を開いています…")});
 const codeOf=u=>u.label||u.id.replace(/(\d+)$/,"-$1"); /* PDFテキストと同じ番号（BL-01・SC-05 など） */
 const lv=u=>"★".repeat(u.lv||1)+"☆".repeat(3-(u.lv||1));
 function head(u){if(HASM)return `<h2>第${u.no}講　${esc(u.title)}</h2><p class="meta">${esc(codeOf(u))}　${esc(u.field)}　${lv(u)}</p>${uStatLine(u)}`;
