@@ -296,7 +296,7 @@ body:has(.vo.mov.on,.kov) #gamba-ai-host{display:none!important} /* 小さい画
 <header><div class="in">
   <div class="htop"><h1>生物基礎</h1><a class="hbtn" href="https://realizefield.github.io/gamba-kounin-seito/gamba-kounin-seito.html">← メニュー</a></div>
   <p class="lead">江原予備校 GAMBA ｜ 🔊 音声と図で理解 → 赤シート → すぐ演習</p>
-  <div class="hpdf"><a class="hbtn" href="../pdf/seibutu-kakunin-text.pdf" target="_blank" download>📄 確認テキスト PDF</a><a class="hbtn" href="../pdf/seibutu-ensyu-text.pdf" target="_blank" download>📝 演習テキスト PDF</a><a class="hbtn hide" id="printAll" href="print/all.pdf" target="_blank">🖨 全単元プリント</a></div>
+  <div class="hpdf"><a class="hbtn" href="../pdf/seibutu-kakunin-text.pdf" target="_blank" download>📄 確認テキスト PDF</a><a class="hbtn" href="../pdf/seibutu-ensyu-text.pdf" target="_blank" download>📝 演習テキスト PDF</a><a class="hbtn hide" id="printAll" href="print/all.pdf" target="_blank">🖨 全単元プリント</a><a class="hbtn hide" id="ruidai" href="ruidai.html">✍️ 過去問類題 200問</a></div>
   <nav class="units" id="units" role="tablist"></nav>
 </div></header>
 <div class="wrap">
@@ -4276,6 +4276,7 @@ ANIME[17]={
 };
 })();
 
+const RUIDAI=1;
 </script>
 <script>
 {
@@ -4296,6 +4297,7 @@ function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");c
 const HASM=typeof MONDAI!=="undefined", mon=u=>HASM&&MONDAI[u.no]||null, hasCalc=u=>!!(mon(u)&&mon(u).calc);
 const MODES=[["flow","説明"],...(HASM?[["calc","計算トレーニング"]]:[]),["quiz","4択テスト"],["terms","用語"],...(HASM?[["practice","📝 練習問題"],["check","📋 確認問題"]]:[]),["prog","進捗"]];
 if(HASM)$("#printAll").classList.remove("hide");
+if(typeof RUIDAI!=="undefined")$("#ruidai").classList.remove("hide"); /* 年度別の類題：ruidai/ がある科目だけ */
 let st={u:0,m:"flow",sheet:false,era:null};
 const h=(location.hash||"").slice(1).match(/^[a-z]+(\d+)(?:-(\w+))?$|^(prog)$/i);
 if(h){if(h[3])st.m="prog";else{const i=UNITS.findIndex(u=>u.no==h[1]);if(i>=0)st.u=i;if(h[2]&&MODES.some(m=>m[0]==h[2]))st.m=h[2]}}
