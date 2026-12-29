@@ -34,9 +34,9 @@ if(mo){
     (m.calc||[]).forEach(p=>p.fig&&has(p.fig))});
   console.log("練習・確認", U.map(u=>u.id+":"+MONDAI[u.no].practice.reduce((n,s)=>n+(s.w||s.q).length,0)+"+"+MONDAI[u.no].check.reduce((n,s)=>n+s.q.length,0)).join(" "));
 }
-if(an)Object.entries(ANIME).forEach(([no,a])=>{const u=U.find(u=>u.no==no);
+if(an)Object.entries(ANIME).forEach(([no,a])=>{const b=no.replace(/\d+/,""),u=U.find(u=>u.no==parseInt(no));
   a.lines.forEach((x,i)=>{if(!ANIME_DRAW[x.sc])return console.log("場面なし",no,i,x.sc);if(/NaN|undefined/.test([0,1,3,9,99].map(t=>ANIME_DRAW[x.sc](t,AN.prog(x.k,t),x.o||{})).join("")))console.log("絵の計算がおかしい",no,i);
     (x.t.match(/\[\[(.+?)\]\]/g)||[]).forEach(m=>T[m.slice(2,-2).split("=").pop()]||console.log("動く解説：説明のない語句",m));
-    if(!fs.existsSync(__dirname+`/audio/${u.id}_m_${i}.mp3`))console.log("動く解説：音声なし",u.id,i)});
-  console.log("動く解説",u.id,a.lines.length+"文")});
+    if(!fs.existsSync(__dirname+`/audio/${u.id}_m${b}_${i}.mp3`))console.log("動く解説：音声なし",u.id,i)});
+  console.log("動く解説",u.id+b,a.lines.length+"文")});
 if(ru)require("./ruidai/build.js")(a.match(/<style>[\s\S]*?<\/style>/)[0],U,site);
