@@ -232,6 +232,17 @@ body:has(.vo.mov.on,.kov) #gamba-ai-host{display:none!important} /* 小さい画
 .kp summary{cursor:pointer;font-weight:900;color:var(--green);min-height:40px;display:flex;align-items:center}
 .kp table{margin:4px 0 10px}
 
+/* 単元ごとのテキストと確認テスト（text/ のある科目だけで使う） */
+.txbar{background:var(--paper);border:2px solid var(--green);border-radius:16px;padding:2px 14px;margin:0 0 16px}
+.txbar summary{cursor:pointer;font-weight:900;color:var(--green);font-size:16.5px;line-height:1.4;padding:10px 0}
+.txbar ul{list-style:none;margin:0;padding:0 0 6px}
+.txbar li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 0;border-top:1px solid var(--line)}
+.txbar li span{flex:1 1 250px;line-height:1.45}.txbar li b{display:block}.txbar li small{color:var(--sub);font-size:13.5px}
+.txbar a{flex:0 0 auto;min-width:104px;display:flex;align-items:center;justify-content:center;min-height:46px;padding:4px 12px;border:2px solid var(--green);border-radius:12px;background:var(--greenbg);color:var(--green);font-weight:900;font-size:16px;text-decoration:none}
+.txbar p{margin:0 0 10px}.txbar a.all{display:inline;min-height:0;padding:0;border:0;background:none;font-size:14px;font-weight:700;text-decoration:underline}
+.txbar a[data-print]{background:var(--paper)}
+@media(max-width:600px){.txbar a{flex:1 1 0}}
+
 /* 練習問題・確認問題・計算トレーニング（mondai/ のある科目だけで使う） */
 :root{--blue:light-dark(#2d6cc0,#8db9f5);--bluebg:light-dark(#e6f0fc,#1c2a3d)}
 .modes button.ext,.modes a.ext{border-color:var(--gold);color:var(--gold)}
