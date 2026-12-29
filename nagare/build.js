@@ -14,7 +14,7 @@ const au=fs.existsSync(__dirname+"/audio/manifest.json")?"const AUDIO="+JSON.str
 const ru=fs.existsSync(__dirname+"/ruidai")?"\nconst RUIDAI=1;":"";
 /* text/uNN(-kakunin|-ensyu).pdf：単元ごとのテキストと確認テスト（tools/text/ の gen.js と split.py で作る）。PDFがない科目・単元では、ボタンが出ない */
 const tx=fs.existsSync(__dirname+"/text")?"const TEXTS="+JSON.stringify(fs.readdirSync(__dirname+"/text").map(f=>f.match(/^u(\d+)(-kakunin|-ensyu)?\.pdf$/)).filter(Boolean).map(m=>+m[1]+(m[2]||"")))+";\n":"";
-fs.writeFileSync(__dirname+"/index.html",a.replace('/*__DATA__*/',()=>au+tx+d+mo+"\n"+an+ru));
+fs.writeFileSync(__dirname+"/index.html",a.replace('/*__DATA__*/',()=>au+d+tx+mo+"\n"+an+ru));
 /* チェック：説明のない語句、選択肢の重複 */
 eval(d.replace(/^const /gm,'var ')+';global.T=TERMS;global.U=UNITS');
 if(mo)eval(mo.replace('const MONDAI','global.MONDAI'));
