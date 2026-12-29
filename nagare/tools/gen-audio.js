@@ -20,7 +20,7 @@ const mfPath=root+'/audio/manifest.json';fs.mkdirSync(root+'/audio',{recursive:t
 const old=fs.existsSync(mfPath)?JSON.parse(fs.readFileSync(mfPath,'utf8')):{};
 const mf={};const jobs=[];
 U.forEach(u=>u.flow.forEach((s,si)=>{sentences(s).forEach((x,i)=>{const txt=(x.label?x.label+"。":"")+sayText(x.t);const f=`${u.id}_${si}_${i}.mp3`;mf[f]=txt;if(old[f]!==txt||!fs.existsSync(root+'/audio/'+f))jobs.push([f,txt])})}));
-U.forEach(u=>((AM[u.no]||{}).lines||[]).forEach((x,i)=>{const txt=sayText(x.say||x.t);const f=`${u.id}_m_${i}.mp3`;mf[f]=txt;if(old[f]!==txt||!fs.existsSync(root+'/audio/'+f))jobs.push([f,txt])}));
+U.forEach(u=>["","b"].forEach(b=>((AM[u.no+b]||{}).lines||[]).forEach((x,i)=>{const txt=sayText(x.say||x.t);const f=`${u.id}_m${b}_${i}.mp3`;mf[f]=txt;if(old[f]!==txt||!fs.existsSync(root+'/audio/'+f))jobs.push([f,txt])})));
 (async()=>{let n=0;const N=jobs.length;console.log('jobs',N);
   const work=async()=>{while(jobs.length){const [f,txt]=jobs.shift();
     const q=await (await fetch(`${API}/audio_query?speaker=${SPK}&text=${encodeURIComponent(txt)}`,{method:'POST'})).json();
